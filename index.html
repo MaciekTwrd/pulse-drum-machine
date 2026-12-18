@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>Pulse — Browser Drum Machine</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="machine">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pulse drum machine home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>PULSE<span class="brand-period">.</span></span>
+        </a>
+        <p class="topbar-note"><span class="status-dot" aria-hidden="true"></span> A little rhythm goes a long way</p>
+        <span class="version-label">WEB DRUM MACHINE <span>01</span></span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR POCKET-SIZED RHYTHM SECTION</p>
+        <h1 id="page-title">Make a little <span>noise.</span></h1>
+        <p class="intro-copy">Click a step, find a groove, make it yours.</p>
+      </section>
+
+      <section class="sequencer-panel" aria-label="Drum machine controls and sequencer">
+        <div class="transport">
+          <div class="transport-actions">
+            <button class="play-button" id="play-button" type="button" aria-label="Play sequence">
+              <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+              <span>Play</span>
+            </button>
+            <button class="stop-button" id="stop-button" type="button" aria-label="Stop sequence" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg>
+              <span>Stop</span>
+            </button>
+          </div>
+
+          <div class="transport-divider" aria-hidden="true"></div>
+
+          <div class="tempo-control">
+            <div class="tempo-heading">
+              <label for="tempo">TEMPO</label>
+              <output id="tempo-value" for="tempo">110 <span>BPM</span></output>
+            </div>
+            <input id="tempo" type="range" min="60" max="180" value="110" step="1" aria-label="Tempo in beats per minute">
+            <div class="tempo-range" aria-hidden="true"><span>60</span><span>180</span></div>
+          </div>
+
+          <div class="transport-divider transport-divider-last" aria-hidden="true"></div>
+
+          <div class="loop-info">
+            <span class="loop-label">LOOP LENGTH</span>
+            <span class="loop-value">1 BAR <span>·</span> 4/4</span>
+          </div>
+        </div>
+
+        <div class="sequencer-heading">
+          <div>
+            <p class="eyebrow">STEP SEQUENCER</p>
+            <h2>Build your beat</h2>
+          </div>
+          <p class="sequencer-hint"><span class="hint-dot" aria-hidden="true"></span> Click the pads to toggle steps</p>
+        </div>
+
+        <div class="grid-scroll" tabindex="0" aria-label="Scrollable 16-step drum sequencer">
+          <div class="sequencer-grid">
+            <div class="grid-label ruler-label">TRACK <span>·</span> SOUND</div>
+            <div class="step-ruler" aria-hidden="true"></div>
+            <div id="tracks"></div>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <p><span class="keyboard-hint">TIP</span> Start with the kick and snare, then sprinkle in the hats.</p>
+          <span class="sound-credit"><span class="sound-wave" aria-hidden="true">∿</span> MADE WITH WEB AUDIO</span>
+        </footer>
+      </section>
+
+      <footer class="page-footer">
+        <span>NO SAMPLES. JUST SIGNAL.</span>
+        <span>BUILT FOR THE BEAT IN YOUR HEAD <span class="footer-star" aria-hidden="true">✳</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
